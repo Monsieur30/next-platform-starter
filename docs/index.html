@@ -1,0 +1,2432 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zala Malawi</title>
+  <style>
+    :root {
+      --ink: #07111f;
+      --muted: #647184;
+      --line: #dfe5ec;
+      --soft: #f6f8fb;
+      --paper: #f4f7fb;
+      --brand: #061b36;
+      --brand-2: #123b73;
+      --accent: #f28c18;
+      --market: #0f8f5f;
+      --market-dark: #0a6b48;
+      --danger: #b42318;
+      --ok: #11845b;
+      --card: #ffffff;
+      --shadow: 0 18px 45px rgba(6, 27, 54, .10);
+      --shadow-soft: 0 8px 24px rgba(6, 27, 54, .06);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+    }
+
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; }
+
+    .shell {
+      max-width: 1240px;
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 18px 18px 40px;
+      display: block;
+    }
+
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border: 1px solid var(--line);
+      border-radius: 0 0 18px 18px;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(18px);
+      padding: 10px 12px;
+      box-shadow: 0 10px 30px rgba(6,27,54,.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 900;
+      font-size: 27px;
+      letter-spacing: 0;
+    }
+
+    .header-brand {
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-copy .tagline {
+      max-width: 560px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 2px 0 0;
+    }
+
+    .hamburger {
+      width: 46px;
+      height: 46px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: white;
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      gap: 4px;
+    }
+
+    .hamburger span {
+      width: 20px;
+      height: 2px;
+      background: currentColor;
+      border-radius: 999px;
+      display: block;
+    }
+
+    .menu-panel {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 0;
+      width: min(330px, calc(100vw - 28px));
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: white;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 10px;
+    }
+
+    .menu-panel[hidden] {
+      display: none;
+    }
+
+    .menu-title {
+      padding: 8px 8px 2px;
+    }
+
+    .menu-panel .account-strip {
+      margin-top: 0;
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background:
+        linear-gradient(145deg, rgba(255,255,255,.14), transparent),
+        linear-gradient(135deg, var(--brand), var(--brand-2));
+      display: grid;
+      place-items: center;
+      color: white;
+      font-weight: 900;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 10px 24px rgba(6,27,54,.22);
+    }
+
+    .mark svg { width: 22px; height: 22px; stroke: currentColor; }
+
+    .welcome-page {
+      position: relative;
+      overflow: hidden;
+      min-height: 100vh;
+      background: #02070d;
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 0 24px 28px;
+    }
+
+    .welcome-page::before {
+      content: "";
+      position: absolute;
+      inset: -18px;
+      background: url("assets/zala-welcome-hero.png") center -120px / cover no-repeat;
+      transform: scale(1.03);
+      animation: welcomeMotion 9s ease-in-out infinite alternate;
+    }
+
+    .welcome-page::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(0,0,0,.02) 0%, rgba(0,0,0,.04) 32%, rgba(0,0,0,.46) 61%, rgba(0,0,0,.98) 100%);
+      animation: welcomeShadow 6s ease-in-out infinite alternate;
+    }
+
+    @keyframes welcomeMotion {
+      0% {
+        transform: scale(1.03) translate3d(-6px, -4px, 0);
+        background-position: center -122px;
+      }
+      45% {
+        transform: scale(1.055) translate3d(5px, 1px, 0);
+        background-position: center -132px;
+      }
+      100% {
+        transform: scale(1.045) translate3d(0, -10px, 0);
+        background-position: center -138px;
+      }
+    }
+
+    @keyframes welcomeShadow {
+      0% { opacity: .96; }
+      100% { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .welcome-page::before,
+      .welcome-page::after {
+        animation: none;
+      }
+    }
+
+    .welcome-card {
+      position: relative;
+      z-index: 1;
+      width: min(430px, 100%);
+      text-align: center;
+      display: grid;
+      justify-items: center;
+      grid-template-rows: auto 1fr;
+      gap: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+
+    .welcome-main {
+      align-self: end;
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 18px 0 max(4px, env(safe-area-inset-bottom));
+    }
+
+    .welcome-status {
+      width: 100%;
+      padding: max(18px, env(safe-area-inset-top)) 8px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: white;
+      font-size: 26px;
+      font-weight: 900;
+      text-shadow: 0 2px 10px rgba(0,0,0,.34);
+    }
+
+    .status-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .signal-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 5px);
+      gap: 3px;
+      align-items: end;
+      height: 21px;
+    }
+
+    .signal-bars span {
+      display: block;
+      width: 5px;
+      border-radius: 999px;
+      background: currentColor;
+    }
+
+    .signal-bars span:nth-child(1) { height: 7px; }
+    .signal-bars span:nth-child(2) { height: 11px; }
+    .signal-bars span:nth-child(3) { height: 15px; }
+    .signal-bars span:nth-child(4) { height: 20px; opacity: .55; }
+
+    .wifi {
+      width: 26px;
+      height: 18px;
+      border: 4px solid currentColor;
+      border-bottom: 0;
+      border-left-color: transparent;
+      border-right-color: transparent;
+      border-radius: 26px 26px 0 0;
+      position: relative;
+    }
+
+    .wifi::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      bottom: -3px;
+      width: 7px;
+      height: 7px;
+      background: currentColor;
+      border-radius: 50%;
+    }
+
+    .battery {
+      display: inline-flex;
+      align-items: center;
+      height: 24px;
+      padding: 0 5px;
+      border-radius: 7px;
+      background: #2ecb69;
+      color: white;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .battery.low {
+      background: #f28c18;
+    }
+
+    .welcome-title {
+      margin: 0;
+      color: white;
+      font-size: clamp(36px, 9.5vw, 48px);
+      line-height: 1.05;
+      font-weight: 900;
+      letter-spacing: 0;
+      text-shadow: 0 8px 24px rgba(0,0,0,.42);
+    }
+
+    .welcome-subtitle {
+      margin: -4px 0 0;
+      max-width: 360px;
+      color: rgba(255,255,255,.95);
+      font-size: clamp(15px, 4vw, 18px);
+      line-height: 1.28;
+      font-weight: 500;
+      text-shadow: 0 5px 18px rgba(0,0,0,.42);
+    }
+
+    .welcome-bottom {
+      width: 100%;
+      display: grid;
+      justify-items: center;
+      gap: 12px;
+      padding-bottom: max(10px, env(safe-area-inset-bottom));
+    }
+
+    .welcome-video {
+      width: min(340px, 100%);
+      aspect-ratio: 4 / 5;
+      position: relative;
+      overflow: hidden;
+      border-radius: 28px;
+      border: 1px solid rgba(6,27,54,.12);
+      box-shadow: 0 28px 72px rgba(6,27,54,.20);
+      background: var(--brand);
+    }
+
+    .welcome-video img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .welcome-video::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 48%, rgba(6,27,54,.74));
+    }
+
+    .video-badge {
+      position: absolute;
+      left: 14px;
+      bottom: 14px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: white;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .play-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: grid;
+      place-items: center;
+      color: #160d02;
+      box-shadow: 0 10px 24px rgba(0,0,0,.22);
+    }
+
+    .play-dot::before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-left: 11px solid currentColor;
+      margin-left: 3px;
+    }
+
+    .welcome-copy {
+      margin: 0;
+      max-width: 340px;
+      color: rgba(255,255,255,.92);
+      line-height: 1.45;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      text-shadow: 0 2px 16px rgba(0,0,0,.35);
+    }
+
+    .welcome-actions {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      margin-top: 2px;
+      border: 2px solid rgba(255,255,255,.9);
+      border-radius: 999px;
+      overflow: hidden;
+      background: rgba(0,0,0,.18);
+      backdrop-filter: blur(8px);
+    }
+
+    .welcome-actions .btn {
+      width: 100%;
+      min-height: 62px;
+      font-size: 17px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: white;
+      box-shadow: none;
+    }
+
+    .welcome-actions .btn.secondary {
+      background: transparent;
+      color: white;
+      border-left: 2px solid rgba(255,255,255,.9);
+    }
+
+    .simple-auth-page {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(23, 74, 139, .14), transparent 28%),
+        linear-gradient(180deg, #ffffff 0%, #f6f8fb 100%);
+    }
+
+    .simple-auth-card {
+      width: min(380px, 100%);
+      display: grid;
+      gap: 14px;
+      justify-self: center;
+      align-self: center;
+      text-align: left;
+    }
+
+    .simple-auth-card h1 {
+      margin: 0 0 4px;
+      color: var(--brand);
+      font-size: 30px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .simple-auth-card .btn {
+      width: 100%;
+      min-height: 50px;
+    }
+
+    .forgot-link {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 900;
+      justify-self: center;
+      padding: 8px 10px;
+      border-radius: 999px;
+      transition: color .16s ease, background .16s ease;
+    }
+
+    .forgot-link:hover {
+      color: var(--brand);
+      background: rgba(6, 27, 54, .08);
+    }
+
+    .remember-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .remember-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--brand);
+    }
+
+    .choice-auth-card {
+      width: min(430px, 100%);
+      box-shadow: none;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+
+    .choice-subtitle {
+      margin: -4px 0 4px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.45;
+    }
+
+    .choice-card {
+      width: 100%;
+      border: 0;
+      border-radius: 18px;
+      padding: 18px;
+      color: white;
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 14px;
+      text-align: left;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .choice-card.hire {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+    }
+
+    .choice-card.work {
+      background: linear-gradient(135deg, #e19828, #c46313);
+    }
+
+    .choice-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255,255,255,.16);
+      display: grid;
+      place-items: center;
+      margin-top: 2px;
+    }
+
+    .choice-icon svg {
+      width: 21px;
+      height: 21px;
+      stroke: currentColor;
+    }
+
+    .choice-card b {
+      display: block;
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .choice-card span {
+      display: block;
+      color: rgba(255,255,255,.84);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .auth-link-row {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .auth-link-row button {
+      border: 0;
+      background: transparent;
+      color: var(--brand-2);
+      font-weight: 900;
+      padding: 0;
+    }
+
+    .file-list {
+      display: grid;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .switch-note {
+      margin: 0;
+      max-width: 390px;
+      color: rgba(255,255,255,.95);
+      font-size: 16px;
+      line-height: 1.25;
+      text-shadow: 0 5px 18px rgba(0,0,0,.42);
+    }
+
+    .switch-note button {
+      border: 0;
+      background: transparent;
+      color: white;
+      padding: 0 0 2px;
+      border-bottom: 2px solid white;
+      font: inherit;
+      font-weight: 900;
+    }
+
+    .tagline {
+      color: var(--muted);
+      line-height: 1.45;
+      font-size: 14px;
+      margin: 0 0 6px;
+    }
+
+    .nav {
+      display: grid;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .nav button {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 800;
+    }
+
+    .nav button.active {
+      background: #eef8f3;
+      border-color: #bfe4d1;
+      color: var(--market-dark);
+    }
+
+    .account-strip {
+      margin-top: auto;
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 16px;
+      padding: 12px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #dce8e6;
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      font-weight: 900;
+      flex: 0 0 auto;
+      border: 2px solid white;
+      box-shadow: 0 0 0 1px var(--line);
+    }
+
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+    main {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .content {
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .topbar {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      padding: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 14px;
+      align-items: center;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar-search {
+      min-width: min(420px, 100%);
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .topbar-search input {
+      min-height: 42px;
+      background: var(--soft);
+    }
+
+    .topbar-search .btn {
+      min-height: 42px;
+      padding: 10px 12px;
+    }
+
+    .time {
+      font-weight: 900;
+      color: var(--brand);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      box-shadow: var(--shadow-soft);
+      padding: 20px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #075e63, #0c7a62);
+      color: white;
+      border: 0;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 18px;
+      overflow: hidden;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 68px);
+      line-height: .94;
+      margin: 0 0 12px;
+      letter-spacing: 0;
+    }
+
+    .hero p { color: rgba(255,255,255,.84); line-height: 1.55; margin: 0; }
+
+    .map-panel {
+      min-height: 310px;
+      border-radius: 8px;
+      background:
+        linear-gradient(90deg, rgba(255,255,255,.14) 1px, transparent 1px),
+        linear-gradient(rgba(255,255,255,.14) 1px, transparent 1px),
+        rgba(255,255,255,.08);
+      background-size: 42px 42px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.24);
+    }
+
+    .pin {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: white;
+      box-shadow: 0 0 0 8px rgba(255,255,255,.18);
+    }
+
+    .pin::after {
+      content: attr(data-label);
+      position: absolute;
+      left: 20px;
+      top: -9px;
+      min-width: max-content;
+      background: rgba(255,255,255,.92);
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 5px 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .two { grid-template-columns: repeat(2, 1fr); }
+
+    .field {
+      display: grid;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    label { font-size: 13px; font-weight: 850; color: #203047; }
+    input, select, textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      border-radius: 14px;
+      padding: 12px 13px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus { border-color: var(--brand-2); box-shadow: 0 0 0 4px rgba(23,74,139,.14); }
+    textarea { resize: vertical; min-height: 92px; }
+
+    .btn {
+      border: 0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: white;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 12px 24px rgba(6,27,54,.16);
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 16px 30px rgba(6,27,54,.2); }
+    .btn.secondary { background: #ffffff; color: var(--brand); border: 1px solid var(--line); box-shadow: none; }
+    .btn.gold { background: linear-gradient(135deg, #ffb14a, var(--accent)); color: #1e1708; }
+    .btn.ghost { background: transparent; color: var(--brand); border: 1px solid var(--line); box-shadow: none; }
+    .btn.danger { background: #fdecea; color: var(--danger); border: 1px solid #fac5bf; }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: #f6f8fb;
+      color: var(--brand);
+      padding: 6px 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .pill.live { color: var(--ok); background: #eaf7f1; border-color: #bfe5d4; }
+    .pill.boost { color: #795300; background: #fff5d8; border-color: #f1d48a; }
+
+    .person {
+      display: grid;
+      gap: 12px;
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+
+    .person:hover {
+      transform: translateY(-2px);
+      border-color: #b9c7d8;
+      box-shadow: 0 18px 42px rgba(6,27,54,.12);
+    }
+
+    .person-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .map-profile-title {
+      display: grid;
+      gap: 5px;
+    }
+
+    .map-profile-title h3 {
+      font-size: 22px;
+      line-height: 1.15;
+    }
+
+    .maps-actions {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .maps-action {
+      min-height: 68px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: #fff;
+      color: var(--brand);
+      display: grid;
+      place-items: center;
+      gap: 5px;
+      padding: 9px 6px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 900;
+      box-shadow: 0 8px 18px rgba(6,27,54,.07);
+    }
+
+    .maps-action.primary {
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: white;
+      border-color: transparent;
+    }
+
+    .maps-action.orange {
+      background: linear-gradient(135deg, #ffb14a, var(--accent));
+      color: #1e1708;
+      border-color: transparent;
+    }
+
+    .call-panel {
+      border-radius: 18px;
+      background: linear-gradient(135deg, var(--brand), var(--brand-2));
+      color: white;
+      padding: 18px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .call-panel .muted {
+      color: rgba(255,255,255,.78);
+    }
+
+    .maps-action span:first-child {
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    .embedded-map {
+      overflow: hidden;
+      padding: 0;
+    }
+
+    .embedded-map-head {
+      padding: 18px 18px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .map-frame {
+      width: 100%;
+      height: 310px;
+      border: 0;
+      display: block;
+      background: #e8eef5;
+    }
+
+    .price-tag {
+      color: var(--brand);
+      background: #eef5ff;
+      border: 1px solid #c8daf0;
+    }
+
+    .market-card {
+      display: grid;
+      gap: 12px;
+    }
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .skill {
+      border: 1px solid var(--line);
+      background: #f8fbff;
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 7px 9px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .trust-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .trust-metric {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 10px;
+      background: #fbfdff;
+    }
+
+    .trust-metric b {
+      display: block;
+      color: var(--brand);
+      font-size: 16px;
+    }
+
+    .profile-tabs {
+      display: flex;
+      gap: 8px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 8px;
+    }
+
+    .profile-tabs span {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--muted);
+      padding: 6px 2px;
+    }
+
+    .profile-tabs span.active {
+      color: var(--brand);
+      border-bottom: 2px solid var(--brand);
+    }
+
+    .profile-detail-list {
+      display: grid;
+      gap: 9px;
+    }
+
+    .profile-detail {
+      display: grid;
+      grid-template-columns: 54px 1fr;
+      gap: 9px;
+      align-items: start;
+      font-size: 13px;
+      color: var(--ink);
+    }
+
+    .review-empty {
+      border: 1px dashed var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .person h3, .card h2, .card h3 { margin: 0; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .money { font-variant-numeric: tabular-nums; font-weight: 900; color: var(--brand); }
+    .error { color: var(--danger); font-weight: 800; font-size: 13px; }
+    .success { color: var(--ok); font-weight: 800; font-size: 13px; }
+
+    .hidden { display: none !important; }
+
+    .filters {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    .search-panel {
+      display: grid;
+      gap: 16px;
+      background:
+        linear-gradient(135deg, rgba(6,27,54,.04), rgba(255,255,255,0) 44%),
+        var(--card);
+    }
+
+    .search-bar {
+      display: grid;
+      grid-template-columns: 1fr 190px auto;
+      gap: 10px;
+      align-items: end;
+    }
+
+    .search-input {
+      min-height: 54px;
+      font-size: 17px;
+      font-weight: 700;
+      border-color: #bcc9d6;
+      background: #fbfcfe;
+    }
+
+    .quick-searches {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .quick-searches button {
+      border: 1px solid var(--line);
+      background: #ffffff;
+      color: var(--brand);
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-weight: 800;
+      font-size: 13px;
+      box-shadow: 0 5px 16px rgba(6,27,54,.06);
+    }
+
+    .result-heading {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .premium-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      width: 100%;
+    }
+
+    .premium-stat {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.74);
+      border-radius: 16px;
+      padding: 12px;
+    }
+
+    .premium-stat b {
+      display: block;
+      color: var(--brand);
+      font-size: 18px;
+    }
+
+    .saved-searches {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .saved-searches button {
+      border: 1px solid #c9d4e2;
+      background: #ffffff;
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 11px;
+      font-weight: 800;
+      font-size: 13px;
+    }
+
+    .empty {
+      border: 1px dashed var(--line);
+      border-radius: 12px;
+      padding: 28px;
+      background: #fbfcfe;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .marketplace-hero {
+      border-color: #cfe2d8;
+      background:
+        linear-gradient(135deg, rgba(15,143,95,.10), rgba(242,140,24,.08)),
+        white;
+    }
+
+    .marketplace-hero h2 {
+      font-size: clamp(28px, 5vw, 48px);
+      line-height: 1.02;
+      max-width: 720px;
+      margin: 0 0 10px;
+    }
+
+    .marketplace-hero p {
+      max-width: 760px;
+      font-size: 16px;
+    }
+
+    .work-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .work-step {
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: white;
+      padding: 14px;
+      display: grid;
+      gap: 6px;
+    }
+
+    .work-step b {
+      color: var(--brand);
+      font-size: 15px;
+    }
+
+    .market-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .market-tabs button {
+      border: 1px solid #c9d9d0;
+      background: white;
+      color: var(--market-dark);
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-weight: 900;
+    }
+
+    .professional-empty {
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+    }
+
+    .empty-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .job-card {
+      border-left: 4px solid var(--market);
+    }
+
+    .job-card h3,
+    .person h3 {
+      margin-bottom: 3px;
+    }
+
+    .verified-dot {
+      color: var(--market-dark);
+      font-weight: 900;
+    }
+
+    .chat-box {
+      min-height: 210px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: #f8fbfa;
+      padding: 14px;
+      display: grid;
+      align-content: end;
+      gap: 10px;
+    }
+
+    .message {
+      max-width: 78%;
+      justify-self: end;
+      background: var(--brand);
+      color: white;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tabs button {
+      border: 1px solid var(--line);
+      background: white;
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-weight: 800;
+      color: var(--muted);
+    }
+    .tabs button.active { background: var(--brand); color: white; border-color: var(--brand); }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(16,32,39,.42);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      z-index: 20;
+    }
+
+    .modal > .card { width: min(520px, 100%); }
+
+    @media (max-width: 900px) {
+      .shell { padding: 14px; }
+      .app-header { top: 8px; }
+      .brand-copy .tagline { max-width: 190px; }
+      .hero, .grid, .two, .filters, .search-bar, .premium-stats, .maps-actions, .trust-row, .work-steps { grid-template-columns: 1fr; }
+      .topbar { align-items: stretch; flex-direction: column; }
+      .topbar-search { min-width: 0; width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <script>
+    const MALAWI_LOCATION_GROUPS = [
+      { label: "Country", items: ["All Malawi"] },
+      { label: "Regions", items: ["Northern Region", "Central Region", "Southern Region"] },
+      { label: "Districts", items: [
+        "Balaka District", "Blantyre District", "Chikwawa District", "Chiradzulu District", "Chitipa District",
+        "Dedza District", "Dowa District", "Karonga District", "Kasungu District", "Likoma District",
+        "Lilongwe District", "Machinga District", "Mangochi District", "Mchinji District", "Mulanje District",
+        "Mwanza District", "Mzimba District", "Neno District", "Nkhata Bay District", "Nkhotakota District",
+        "Nsanje District", "Ntcheu District", "Ntchisi District", "Phalombe District", "Rumphi District",
+        "Salima District", "Thyolo District", "Zomba District"
+      ] },
+      { label: "Cities", items: [
+        "Lilongwe", "Blantyre", "Mzuzu", "Zomba"
+      ] },
+      { label: "Towns and Trading Centres", items: [
+        "Balaka", "Bangula", "Bembeke", "Bolero", "Bvumbwe", "Cape Maclear", "Chikwawa", "Chiradzulu",
+        "Chitipa", "Chintheche", "Dedza", "Dwangwa", "Ekwendeni", "Jenda", "Karonga", "Kasungu",
+        "Likoma", "Liwonde", "Livingstonia", "Luchenza", "Lumbadzi", "Machinga", "Mangochi", "Mchinji",
+        "Monkey Bay", "Mulanje", "Mwanza", "Neno", "Nkhata Bay", "Nkhotakota", "Nsanje", "Ntcheu",
+        "Ntchisi", "Phalombe", "Rumphi", "Salima", "Thyolo"
+      ] },
+      { label: "Lilongwe Locations", items: [
+        "Lilongwe Area 3", "Lilongwe Area 6", "Lilongwe Area 9", "Lilongwe Area 10", "Lilongwe Area 12",
+        "Lilongwe Area 18", "Lilongwe Area 23", "Lilongwe Area 25", "Lilongwe Area 30", "Lilongwe Area 36",
+        "Lilongwe Area 43", "Lilongwe Area 44", "Lilongwe Area 47", "Lilongwe Area 49", "Lilongwe City Centre",
+        "Lilongwe Old Town", "Kawale", "Kanengo", "Likuni", "Mchesi", "Mtandire", "New Gulliver"
+      ] },
+      { label: "Blantyre Locations", items: [
+        "Blantyre CBD", "Limbe", "Chichiri", "Ndirande", "Chilomoni", "Machinjiri", "Soche", "Manase",
+        "Kanjedza", "Nyambadwe", "Mandala", "Mbayani", "Bangwe"
+      ] },
+      { label: "Mzuzu and Northern Locations", items: [
+        "Mzuzu CBD", "Luwinga", "Chibavi", "Katawa", "Katoto", "Masasa", "Salisbury Line", "Zolozolo"
+      ] },
+      { label: "Zomba Locations", items: [
+        "Zomba City Centre", "Chancellor College", "Matawale", "Chinamwali", "Sadzi", "Thondwe"
+      ] }
+    ];
+
+    const MALAWI_AREAS = MALAWI_LOCATION_GROUPS.flatMap(group => group.items);
+
+    const CATEGORIES = [
+      "Photography", "Graphic Design", "Video Editing", "Content Creation", "Influencer Marketing",
+      "Web Development", "App Development", "Software Development", "AI & Automation", "Data & Analytics",
+      "Digital Marketing", "Social Media Management", "Writing & Translation", "Virtual Assistance",
+      "Customer Service", "Accounting & Bookkeeping", "Business Consulting", "Legal Services",
+      "Architecture & Engineering", "Events", "Restaurant", "Lodge", "Hotel", "Salon", "Barbershop",
+      "Cleaning", "Repairs & Maintenance", "Transport & Delivery", "Other"
+    ];
+
+    const peopleSeed = [];
+
+    const projectSeed = [];
+
+    const app = document.getElementById("app");
+
+    function readStored(key, fallback) {
+      try {
+        const value = localStorage.getItem(key);
+        return value ? JSON.parse(value) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function writeStored(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch {}
+    }
+
+    function storedPeople() {
+      const saved = readStored("zalaPeopleReal", null);
+      const people = Array.isArray(saved) && saved.length ? saved : JSON.parse(JSON.stringify(peopleSeed));
+      return people.map(person => ({
+        ...person,
+        priceFrom: Number(person.priceFrom || defaultPriceForRole(person.role)),
+        jobSuccess: Number(person.jobSuccess || 0),
+        completedJobs: Number(person.completedJobs || 0),
+        responseTime: person.responseTime || "New",
+        verified: person.verified !== false
+      }));
+    }
+
+    function storedLogin() {
+      const saved = readStored("linkLastLogin", { identifier: "", password: "" });
+      return { identifier: saved.identifier || "", password: "", remember: saved.remember !== false };
+    }
+
+    let state = {
+      route: "welcome",
+      user: null,
+      people: storedPeople(),
+      projects: readStored("zalaProjectsReal", projectSeed),
+      proposals: readStored("zalaProposals", []),
+      contracts: readStored("zalaContracts", []),
+      messages: [],
+      activeChat: null,
+      filter: { area: "Lilongwe Area 49", category: "All", sort: "priceLow", availability: "all", query: "", coords: null },
+      signup: { name: "", identifier: "", phone: "", email: "", password: "", type: "creative", city: "Lilongwe Area 49", citySearch: "", category: "Photography", other: "", hours: "Always open", avatar: "", samples: [], step: "choice" },
+      login: storedLogin(),
+      payment: { method: "Airtel Money", phone: "", bank: "", account: "", bankUssd: "" },
+      booking: { session: "60", custom: "", split: 1 },
+      projectDraft: { title: "", description: "", budget: "", area: "Lilongwe Area 49", type: "Fixed price", skills: "Photography, Graphic Design" },
+      now: new Date(),
+      notice: "",
+      authError: "",
+      modal: null,
+      menuOpen: false,
+      device: { battery: null, charging: false, online: navigator.onLine, connection: "" },
+      savedSearches: readStored("linkSearches", [])
+    };
+
+    setInterval(() => {
+      state.now = new Date();
+      render();
+    }, 30000);
+
+    function updateDeviceStatus() {
+      state.device.online = navigator.onLine;
+      const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+      state.device.connection = connection ? (connection.effectiveType || connection.type || "") : "";
+      if (navigator.getBattery) {
+        navigator.getBattery().then(battery => {
+          state.device.battery = Math.round(battery.level * 100);
+          state.device.charging = battery.charging;
+          battery.onlevelchange = () => {
+            state.device.battery = Math.round(battery.level * 100);
+            render();
+          };
+          battery.onchargingchange = () => {
+            state.device.charging = battery.charging;
+            render();
+          };
+          render();
+        }).catch(() => {});
+      }
+    }
+
+    window.addEventListener("online", () => { state.device.online = true; render(); });
+    window.addEventListener("offline", () => { state.device.online = false; render(); });
+    updateDeviceStatus();
+
+    function restoreSession() {
+      const userId = readStored("linkSessionUserId", null);
+      if (!userId) return;
+      const found = state.people.find(person => String(person.id) === String(userId));
+      if (found) {
+        state.user = found;
+        state.route = "discover";
+      }
+    }
+
+    function money(n) {
+      return "MWK " + Number(n || 0).toLocaleString("en-MW");
+    }
+
+    function currentTime() {
+      return state.now.toLocaleTimeString("en-MW", { hour: "numeric", minute: "2-digit", hour12: true });
+    }
+
+    function statusTime() {
+      return state.now.toLocaleTimeString([], { hour: "numeric", minute: "2-digit", hour12: false });
+    }
+
+    function batteryLabel() {
+      return state.device.battery === null ? "—" : String(state.device.battery);
+    }
+
+    function batteryClass() {
+      return state.device.battery !== null && state.device.battery <= 20 && !state.device.charging ? "battery low" : "battery";
+    }
+
+    function connectionLabel() {
+      if (!state.device.online) return "Off";
+      return state.device.connection ? state.device.connection.toUpperCase() : "";
+    }
+
+    function todayLabel() {
+      return state.now.toLocaleDateString("en-MW", { weekday: "short", month: "short", day: "numeric" });
+    }
+
+    function timeGreeting() {
+      const hour = state.now.getHours();
+      if (hour < 12) return "Good morning";
+      if (hour < 17) return "Good afternoon";
+      return "Good evening";
+    }
+
+    function initials(name) {
+      return (name || "L").split(/\s+/).slice(0, 2).map(x => x[0]).join("").toUpperCase();
+    }
+
+    function esc(value) {
+      return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[char]));
+    }
+
+    function avatar(entity, size) {
+      const pic = entity && entity.avatar;
+      const style = size ? `style="width:${size}px;height:${size}px"` : "";
+      return `<div class="avatar" ${style}>${pic ? `<img src="${pic}" alt="">` : initials(entity && entity.name)}</div>`;
+    }
+
+    function locationOptions(selected) {
+      const custom = selected && !MALAWI_AREAS.includes(selected) ? `<option value="${esc(selected)}" selected>${esc(selected)}</option>` : "";
+      return MALAWI_LOCATION_GROUPS.map(group =>
+        `<optgroup label="${group.label}">${group.items.map(area =>
+          `<option value="${esc(area)}" ${area === selected ? "selected" : ""}>${area}</option>`
+        ).join("")}</optgroup>`
+      ).join("") + custom;
+    }
+
+    function signupLocationOptions() {
+      const query = state.signup.citySearch.trim().toLowerCase();
+      if (!query) return locationOptions(state.signup.city);
+      const matches = MALAWI_AREAS.filter(area => area.toLowerCase().includes(query)).slice(0, 28);
+      const custom = query && !matches.some(area => area.toLowerCase() === query)
+        ? `<option value="${esc(state.signup.citySearch)}">${esc(state.signup.citySearch)} (custom)</option>`
+        : "";
+      return custom + matches.map(area => `<option value="${esc(area)}" ${area === state.signup.city ? "selected" : ""}>${area}</option>`).join("");
+    }
+
+    function setRoute(route) {
+      state.route = route;
+      state.authError = "";
+      state.notice = "";
+      state.menuOpen = false;
+      render();
+    }
+
+    function isTaken(name, exceptPhone) {
+      return state.people.some(p => p.name.toLowerCase() === String(name).trim().toLowerCase() && p.phone !== exceptPhone);
+    }
+
+    function completeSignup() {
+      const s = state.signup;
+      const category = s.category === "Other" ? s.other.trim() : s.category;
+      const identifier = s.identifier.trim();
+      const isEmail = identifier.includes("@");
+      const phone = isEmail ? "" : identifier;
+      const email = isEmail ? identifier : "";
+      if (!s.name.trim() || !identifier || !s.password.trim()) {
+        state.authError = "Please add your name, phone number or email, and password.";
+        return render();
+      }
+      if (isTaken(s.name)) {
+        state.authError = "That name is already taken. Try adding your area or business type.";
+        return render();
+      }
+      if (!category) {
+        state.authError = "Please tell people what you offer.";
+        return render();
+      }
+      const id = Date.now();
+      const user = {
+        id,
+        name: s.name.trim(),
+        role: s.type === "creative" ? category : "Hirer",
+        area: s.city,
+        phone,
+        email,
+        password: s.password,
+        online: true,
+        available: s.type === "creative",
+        distance: 0,
+        boosted: false,
+        rating: 0,
+        earnings: 0,
+        priceFrom: s.type === "creative" ? defaultPriceForRole(category) : 0,
+        jobSuccess: 0,
+        completedJobs: 0,
+        responseTime: "New",
+        verified: false,
+        hours: s.hours,
+        source: s.type === "creative" ? "New Zala profile" : "Client profile",
+        bio: "",
+        avatar: s.avatar,
+        samples: s.samples
+      };
+      if (s.type === "creative") state.people.unshift(user);
+      else state.people.push(user);
+      state.user = user;
+      writeStored("zalaPeopleReal", state.people);
+      writeStored("linkSessionUserId", user.id);
+      writeStored("linkLastLogin", { identifier: user.email || user.phone, password: "", remember: true });
+      state.notice = "Account created. Your earnings start at MWK 0 until work is completed.";
+      setRoute(s.type === "creative" ? "dashboard" : "discover");
+    }
+
+    function completeLogin() {
+      const l = state.login;
+      const identifier = String(l.identifier || "").trim().toLowerCase();
+      const found = state.people.find(p =>
+        String(p.phone || "").toLowerCase() === identifier ||
+        String(p.email || "").toLowerCase() === identifier
+      );
+      if (!found) {
+        state.authError = "No account found with that phone number or email.";
+        return render();
+      }
+      if (found.password !== l.password) {
+        state.authError = "Incorrect password. Please try again.";
+        return render();
+      }
+      state.user = found;
+      if (state.login.remember !== false) {
+        writeStored("linkSessionUserId", found.id);
+        writeStored("linkLastLogin", { identifier: found.email || found.phone, password: "", remember: true });
+      } else {
+        writeStored("linkSessionUserId", null);
+        writeStored("linkLastLogin", { identifier: "", password: "", remember: false });
+      }
+      state.notice = "You are signed in to your own account.";
+      setRoute("discover");
+    }
+
+    function sortedPeople() {
+      let list = state.people.filter(p => p.role === state.filter.category || state.filter.category === "All");
+      if (state.filter.availability === "online") list = list.filter(p => p.online);
+      if (state.filter.availability === "available") list = list.filter(p => p.available);
+      sortProfiles(list);
+      return list;
+    }
+
+    function defaultPriceForRole(role) {
+      const text = String(role || "").toLowerCase();
+      if (text.includes("barber")) return 8000;
+      if (text.includes("salon") || text.includes("hair")) return 15000;
+      if (text.includes("restaurant")) return 12000;
+      if (text.includes("lodge") || text.includes("hotel")) return 45000;
+      if (text.includes("graphic") || text.includes("logo") || text.includes("design")) return 25000;
+      if (text.includes("photo")) return 35000;
+      if (text.includes("video") || text.includes("edit")) return 40000;
+      if (text.includes("influencer")) return 50000;
+      if (text.includes("app") || text.includes("web")) return 120000;
+      return 20000;
+    }
+
+    function priceValue(person) {
+      return Number(person.priceFrom || defaultPriceForRole(person.role));
+    }
+
+    function sortProfiles(list) {
+      if (state.filter.sort === "priceLow") list.sort((a, b) => priceValue(a) - priceValue(b) || a.distance - b.distance);
+      if (state.filter.sort === "priceHigh") list.sort((a, b) => priceValue(b) - priceValue(a) || a.distance - b.distance);
+      if (state.filter.sort === "nearest") list.sort((a, b) => a.distance - b.distance);
+      if (state.filter.sort === "online") list.sort((a, b) => Number(b.online) - Number(a.online) || a.distance - b.distance);
+      if (state.filter.sort === "available") list.sort((a, b) => Number(b.available) - Number(a.available) || a.distance - b.distance);
+      if (state.filter.sort === "boosted") list.sort((a, b) => Number(b.boosted) - Number(a.boosted) || a.distance - b.distance);
+      return list;
+    }
+
+    function searchText(person) {
+      return [person.name, person.role, person.area, person.bio, person.source, person.hours].join(" ").toLowerCase();
+    }
+
+    function searchAliases(word) {
+      const aliases = {
+        photographer: ["photographer", "photography", "photo", "photos", "camera"],
+        photos: ["photos", "photo", "photography", "photographer"],
+        barber: ["barber", "barbershop", "cuts", "haircut"],
+        haircut: ["haircut", "barber", "barbershop", "cuts"],
+        logo: ["logo", "brand", "branding", "graphic", "design"],
+        website: ["website", "web", "websites", "landing", "development"],
+        developer: ["developer", "development", "app", "web", "website"],
+        makeup: ["makeup", "beauty", "salon", "bridal"],
+        hair: ["hair", "salon", "barber", "barbershop"],
+        influencer: ["influencer", "social", "content", "campaign"],
+        video: ["video", "reel", "reels", "editing", "editor"]
+      };
+      return aliases[word] || [word];
+    }
+
+    function locationMatches(personArea, selectedArea) {
+      if (!selectedArea || selectedArea === "All Malawi") return true;
+      const personText = String(personArea || "").toLowerCase();
+      const selectedText = selectedArea.toLowerCase();
+      const regionKeywords = {
+        "Northern Region": ["chitipa", "karonga", "likoma", "mzimba", "mzuzu", "nkhata bay", "rumphi"],
+        "Central Region": ["dedza", "dowa", "kasungu", "lilongwe", "mchinji", "nkhotakota", "ntcheu", "ntchisi", "salima"],
+        "Southern Region": ["balaka", "blantyre", "chikwawa", "chiradzulu", "machinga", "mangochi", "mulanje", "mwanza", "neno", "nsanje", "phalombe", "thyolo", "zomba", "limbe"]
+      };
+      if (regionKeywords[selectedArea]) return regionKeywords[selectedArea].some(place => personText.includes(place));
+      const base = selectedText.replace(" district", "").replace(" city centre", "").trim();
+      return personText.includes(base) || selectedText.includes(personText);
+    }
+
+    function searchResults() {
+      const raw = state.filter.query.trim().toLowerCase();
+      let list = state.people.filter(person => person.role !== "Hirer");
+      list = list.filter(person => locationMatches(person.area, state.filter.area));
+      if (raw) {
+        const words = raw.split(/\s+/).filter(Boolean);
+        list = list.filter(person => {
+          const text = searchText(person);
+          return words.every(word => searchAliases(word).some(alias => text.includes(alias)));
+        });
+      }
+      if (state.filter.availability === "online") list = list.filter(p => p.online);
+      if (state.filter.availability === "available") list = list.filter(p => p.available);
+      sortProfiles(list);
+      return list;
+    }
+
+    function mapSearchTerm(query, area) {
+      const term = String(query || "services").trim() || "services";
+      const location = !area || area === "All Malawi" ? "Malawi" : `${area} Malawi`;
+      if (state.filter.coords && area === "My live location") return `${term} near ${state.filter.coords.lat}, ${state.filter.coords.lng}`;
+      return `${term} near ${location}`;
+    }
+
+    function mapsUrl(query, area) {
+      const term = String(query || "services").trim() || "services";
+      if (state.filter.coords && area === "My live location") {
+        return "https://www.google.com/maps/search/" + encodeURIComponent(term) + `/@${state.filter.coords.lat},${state.filter.coords.lng},14z`;
+      }
+      const location = !area || area === "All Malawi" ? "Malawi" : `${area} Malawi`;
+      return "https://www.google.com/maps/search/" + encodeURIComponent(`${term} near ${location}`);
+    }
+
+    function mapEmbedUrl(query, area) {
+      return "https://www.google.com/maps?q=" + encodeURIComponent(mapSearchTerm(query, area)) + "&output=embed";
+    }
+
+    function viewProfileMap(id) {
+      const person = state.people.find(p => p.id === id);
+      if (!person) return;
+      state.filter.query = person.name;
+      state.filter.area = person.area;
+      runSearch();
+    }
+
+    function showNearbyForProfile(id) {
+      const person = state.people.find(p => p.id === id);
+      if (!person) return;
+      state.filter.query = person.role;
+      state.filter.area = person.area;
+      runSearch();
+    }
+
+    function inviteTalent(id) {
+      const person = state.people.find(p => p.id === id);
+      if (!person) return;
+      state.notice = `Invitation prepared for ${person.name}. In a live app this would open a project brief and notify them.`;
+      render();
+    }
+
+    function submitProposal(id) {
+      const project = state.projects.find(item => item.id === id);
+      if (!project) return;
+      const proposal = { projectId: id, userId: state.user ? state.user.id : "guest", time: currentTime() };
+      state.proposals = [proposal, ...state.proposals.filter(item => !(item.projectId === id && item.userId === proposal.userId))];
+      writeStored("zalaProposals", state.proposals);
+      state.notice = `Proposal saved for "${project.title}".`;
+      render();
+    }
+
+    function startContract(projectId) {
+      const project = state.projects.find(item => item.id === projectId);
+      if (!project) return;
+      state.contracts = [{ projectId, title: project.title, value: project.budget, status: "Draft contract" }, ...state.contracts.filter(item => item.projectId !== projectId)];
+      writeStored("zalaContracts", state.contracts);
+      state.notice = `Draft contract created for "${project.title}".`;
+      setRoute("dashboard");
+    }
+
+    function postProject() {
+      const draft = state.projectDraft;
+      const title = draft.title.trim();
+      const description = draft.description.trim();
+      const budget = Number(draft.budget || 0);
+      if (!title || !description || budget <= 0) {
+        state.notice = "Add a project title, description and budget before posting.";
+        state.modal = null;
+        return render();
+      }
+      const project = {
+        id: Date.now(),
+        title,
+        client: state.user ? state.user.name : "Zala client",
+        area: draft.area,
+        budget,
+        type: draft.type,
+        verified: false,
+        posted: "Just now",
+        proposals: 0,
+        skills: draft.skills.split(",").map(skill => skill.trim()).filter(Boolean).slice(0, 6),
+        description
+      };
+      state.projects.unshift(project);
+      writeStored("zalaProjectsReal", state.projects);
+      state.projectDraft = { title: "", description: "", budget: "", area: state.filter.area || "Lilongwe Area 49", type: "Fixed price", skills: "Photography, Graphic Design" };
+      state.notice = "Project posted to Zala Malawi.";
+      state.modal = null;
+      setRoute("projects");
+    }
+
+    function useLiveLocation() {
+      if (!navigator.geolocation) {
+        state.notice = "Live nearby location is not available in this browser.";
+        return render();
+      }
+      navigator.geolocation.getCurrentPosition(position => {
+        state.filter.area = "My live location";
+        state.filter.coords = {
+          lat: position.coords.latitude.toFixed(5),
+          lng: position.coords.longitude.toFixed(5)
+        };
+        runSearch();
+      }, () => {
+        state.notice = "Location permission was not allowed. You can still choose a district, city, town or area.";
+        render();
+      });
+    }
+
+    function useSignupLiveLocation() {
+      if (!navigator.geolocation) {
+        state.notice = "Live location is not available in this browser.";
+        return render();
+      }
+      navigator.geolocation.getCurrentPosition(position => {
+        state.signup.city = "My live location";
+        state.signup.citySearch = "My live location";
+        state.filter.coords = {
+          lat: position.coords.latitude.toFixed(5),
+          lng: position.coords.longitude.toFixed(5)
+        };
+        render();
+      }, () => {
+        state.authError = "Location permission was not allowed. You can still search or choose a location.";
+        render();
+      });
+    }
+
+    function runSearch() {
+      const query = state.filter.query.trim();
+      if (query) {
+        const next = [{ query, area: state.filter.area, coords: state.filter.coords }, ...state.savedSearches.filter(item => item.query !== query || item.area !== state.filter.area)].slice(0, 6);
+        state.savedSearches = next;
+        writeStored("linkSearches", next);
+      }
+      state.route = "discover";
+      state.menuOpen = false;
+      render();
+    }
+
+    function applySavedSearch(index) {
+      const item = state.savedSearches[index];
+      if (!item) return;
+      state.filter.query = item.query;
+      state.filter.area = item.area;
+      state.filter.coords = item.coords || null;
+      runSearch();
+    }
+
+    function logout() {
+      writeStored("linkSessionUserId", null);
+      state.user = null;
+      setRoute("welcome");
+    }
+
+    function update(path, value) {
+      const parts = path.split(".");
+      let obj = state;
+      for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
+      obj[parts[parts.length - 1]] = value;
+      render();
+    }
+
+    function setValue(path, value) {
+      const parts = path.split(".");
+      let obj = state;
+      for (let i = 0; i < parts.length - 1; i++) obj = obj[parts[i]];
+      obj[parts[parts.length - 1]] = value;
+    }
+
+    function handleAvatar(file, target) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (target === "signup") state.signup.avatar = reader.result;
+        if (target === "user" && state.user) {
+          state.user.avatar = reader.result;
+          const person = state.people.find(p => p.id === state.user.id);
+          if (person) person.avatar = reader.result;
+          writeStored("zalaPeopleReal", state.people);
+        }
+        render();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleSamples(files) {
+      const picked = Array.from(files || []).slice(0, 6);
+      state.signup.samples = picked.map(file => ({ name: file.name, type: file.type }));
+      render();
+    }
+
+    function editProfile() {
+      if (!state.user.name.trim() || !state.user.phone.trim()) {
+        state.authError = "Name and phone number are required.";
+        return render();
+      }
+      if (isTaken(state.user.name, state.user.phone)) {
+        state.authError = "That name is already taken.";
+        return render();
+      }
+      const p = state.people.find(x => x.id === state.user.id);
+      if (p) Object.assign(p, state.user);
+      writeStored("zalaPeopleReal", state.people);
+      state.notice = "Profile updated.";
+      setRoute("account");
+    }
+
+    function boostCurrent() {
+      if (!state.user) return;
+      state.user.boosted = true;
+      const p = state.people.find(x => x.id === state.user.id);
+      if (p) p.boosted = true;
+      writeStored("zalaPeopleReal", state.people);
+      state.notice = "Boost switched on. Payment verification can be connected when Airtel Money, TNM Mpamba or bank APIs are ready.";
+      render();
+    }
+
+    function startChat(personId) {
+      const person = state.people.find(p => p.id === personId);
+      state.activeChat = person;
+      state.messages = [];
+      setRoute("chat");
+    }
+
+    function startPhone(personId) {
+      const person = state.people.find(p => p.id === personId);
+      state.activeChat = person;
+      state.modal = "phone";
+      render();
+    }
+
+    function startVoice(personId) {
+      const person = state.people.find(p => p.id === personId);
+      state.activeChat = person;
+      state.modal = "voice";
+      render();
+    }
+
+    function startVideo(personId) {
+      const person = state.people.find(p => p.id === personId);
+      state.activeChat = person;
+      state.modal = "video";
+      render();
+    }
+
+    function sendMessage() {
+      const input = document.getElementById("chatInput");
+      if (!input || !input.value.trim()) return;
+      state.messages.push({ from: "me", text: input.value.trim(), time: currentTime() });
+      input.value = "";
+      render();
+    }
+
+    function telUssd(code) {
+      return "tel:" + encodeURIComponent(code).replace(/%23/g, "%23");
+    }
+
+    function ussdLink(method) {
+      if (method === "Airtel Money") return "tel:*211%23";
+      if (method === "TNM Mpamba") return "tel:*444%23";
+      if (method === "Bank Transfer" && state.payment.bankUssd.trim()) return telUssd(state.payment.bankUssd.trim());
+      return "";
+    }
+
+    function linkIcon() {
+      return `<svg viewBox="0 0 96 38" fill="none" aria-hidden="true">
+        <text x="48" y="27" text-anchor="middle" fill="currentColor" font-size="25" font-weight="900" font-family="Inter, system-ui, sans-serif">Zala</text>
+        <path d="M18 33h60" stroke="#f28c18" stroke-width="3" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function searchIcon() {
+      return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5" stroke-width="2.2"/>
+        <path d="m16 16 4 4" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>`;
+    }
+
+    function starIcon() {
+      return `<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="m12 3 2.7 5.47 6.03.88-4.36 4.25 1.03 6-5.4-2.84-5.4 2.84 1.03-6-4.36-4.25 6.03-.88L12 3Z" stroke-width="2" stroke-linejoin="round"/>
+      </svg>`;
+    }
+
+    function nav() {
+      if (!state.user) return "";
+      const items = [
+        ["discover", "Find talent"],
+        ["projects", "Find work"],
+        ["chat", "Messages"],
+        ["dashboard", "Contracts"],
+        ["account", "Profile"]
+      ];
+      return `<div class="nav">${items.map(([route, label]) =>
+        `<button class="${state.route === route ? "active" : ""}" onclick="setRoute('${route}')"><span>${label}</span><span>${state.route === route ? "•" : "›"}</span></button>`
+      ).join("")}</div>`;
+    }
+
+    function layout(content) {
+      return `<div class="shell">
+        <header class="app-header">
+          <div class="header-brand">
+            <div class="logo"><div class="mark">${linkIcon()}</div><div>Zala</div></div>
+            <div class="brand-copy">
+              <p class="tagline">Malawi work marketplace for local services, freelancers, creatives and businesses.</p>
+            </div>
+          </div>
+          <button class="hamburger" aria-label="Open menu" onclick="state.menuOpen = !state.menuOpen; render()">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="menu-panel" ${state.menuOpen ? "" : "hidden"}>
+            <div class="menu-title">
+              <b>Menu</b>
+              <div class="small muted">Find talent, post work, message, hire and pay locally</div>
+            </div>
+            ${nav()}
+            ${state.user ? `<div class="account-strip">${avatar(state.user)}<div><b>${state.user.name}</b><div class="small muted">${state.user.role} · ${state.user.area}</div></div></div>` : ""}
+          </div>
+        </header>
+        <main class="content">
+          <div class="topbar">
+            <div>
+              <b>${state.user ? timeGreeting() + ", " + state.user.name : timeGreeting()}</b>
+              <div class="small muted">${todayLabel()} · Malawi time</div>
+            </div>
+            ${state.user ? `<div class="topbar-search">
+              <input value="${esc(state.filter.query)}" oninput="state.filter.query=this.value" onkeydown="if(event.key==='Enter')runSearch()" placeholder="Search anything...">
+              <button class="btn" onclick="runSearch()">Search</button>
+            </div>` : ""}
+            <div class="time">${currentTime()}</div>
+          </div>
+          ${state.notice ? `<div class="card success">${state.notice}</div>` : ""}
+          ${content}
+        </main>
+      </div>${modal()}`;
+    }
+
+    function welcome() {
+      return `<main class="welcome-page">
+        <section class="welcome-card">
+          <div class="welcome-status">
+            <span>${statusTime()}</span>
+            <div class="status-right">
+              <span class="signal-bars"><span></span><span></span><span></span><span></span></span>
+              <span class="wifi"></span>
+              ${connectionLabel() ? `<span>${connectionLabel()}</span>` : ""}
+              <span class="${batteryClass()}">${batteryLabel()}</span>
+            </div>
+          </div>
+          <div class="welcome-main">
+            <h1 class="welcome-title">One app,<br>all of Zala</h1>
+            <p class="welcome-subtitle">Choose an option to get started. You can switch modes at any time.</p>
+            <div class="welcome-actions">
+              <button class="btn" onclick="state.signup.type='hirer';state.signup.step='details';setRoute('signup')">I’m a client</button>
+              <button class="btn secondary" onclick="state.signup.type='creative';state.signup.step='details';setRoute('signup')">I’m a freelancer</button>
+            </div>
+            <p class="switch-note">Already have an account? <button onclick="setRoute('login')">Log in</button></p>
+          </div>
+        </section>
+      </main>${modal()}`;
+    }
+
+    function signup() {
+      if (state.signup.step !== "details") {
+        return `<main class="simple-auth-page">
+          <section class="simple-auth-card choice-auth-card">
+            <h1>What brings you to Zala?</h1>
+            <p class="choice-subtitle">You can always switch modes later from your profile</p>
+            <button class="choice-card hire" onclick="state.signup.type='hirer';state.signup.step='details';render()">
+              <span class="choice-icon">${searchIcon()}</span>
+              <span><b>Hire a creative</b><span>Book or find freelancers, salons, barbershops, photographers or businesses that offer what you're looking for</span></span>
+            </button>
+            <button class="choice-card work" onclick="state.signup.type='creative';state.signup.step='details';render()">
+              <span class="choice-icon">${starIcon()}</span>
+              <span><b>Work as a creative</b><span>Get booked or found by customers or clients looking for your services</span></span>
+            </button>
+            <div class="auth-link-row">Already have an account? <button onclick="setRoute('login')">Log in</button></div>
+          </section>
+          ${modal()}
+        </main>`;
+      }
+      const taken = state.signup.name && isTaken(state.signup.name);
+      return `<main class="simple-auth-page"><section class="card simple-auth-card" style="width:min(640px,100%)">
+        <h2>Create your Zala account</h2>
+        <div class="grid two" style="margin-top:16px">
+          <div class="field"><label>Name or business name</label><input value="${state.signup.name}" oninput="setValue('signup.name', this.value)" placeholder="e.g. Area 49 Photos">${taken ? `<div class="error">Name already taken.</div>` : ""}</div>
+          <div class="field"><label>Phone number or email</label><input value="${state.signup.identifier}" oninput="setValue('signup.identifier', this.value)" placeholder="088... / 099... or name@example.com"></div>
+          <div class="field"><label>Password</label><input type="password" value="${state.signup.password}" oninput="setValue('signup.password', this.value)" placeholder="Create a password"></div>
+          <div class="field"><label>District, city, town or location</label><input value="${esc(state.signup.citySearch)}" oninput="state.signup.citySearch=this.value;state.signup.city=this.value" onblur="render()" placeholder="Search location from nearby places"><select onchange="update('signup.city', this.value)">${signupLocationOptions()}</select><button class="btn secondary" type="button" onclick="useSignupLiveLocation()">Use live nearby location</button></div>
+          ${state.signup.type === "creative" ? `<div class="field"><label>What do you create or offer?</label><select onchange="update('signup.category', this.value)">${CATEGORIES.map(c => `<option ${c === state.signup.category ? "selected" : ""}>${c}</option>`).join("")}</select></div>
+          <div class="field ${state.signup.category === "Other" ? "" : "hidden"}"><label>Type what you offer</label><input value="${state.signup.other}" oninput="setValue('signup.other', this.value)" placeholder="e.g. Drone mapping, makeup artist"></div>
+          <div class="field"><label>Working hours</label><select onchange="update('signup.hours', this.value)">
+            ${["Always open", "Monday to Friday, 8 AM to 5 PM", "Weekends only", "Remote only", "Custom hours"].map(h => `<option ${h === state.signup.hours ? "selected" : ""}>${h}</option>`).join("")}
+          </select></div>` : ""}
+          <div class="field"><label>Profile picture</label><input type="file" accept="image/*" onchange="handleAvatar(this.files[0], 'signup')"></div>
+          <div class="field"><label>Sample pictures of your work, business or projects</label><input type="file" accept="image/*,video/*,.pdf" multiple onchange="handleSamples(this.files)">${state.signup.samples.length ? `<div class="file-list">${state.signup.samples.map(file => `<span>${esc(file.name)}</span>`).join("")}</div>` : `<div class="small muted">Add photos, videos or project samples people can preview.</div>`}</div>
+        </div>
+        ${state.authError ? `<div class="error">${state.authError}</div>` : ""}
+        <div class="row" style="justify-content:flex-start;margin-top:12px"><button class="btn" onclick="completeSignup()">Create account</button><button class="btn ghost" onclick="state.signup.step='choice';render()">Back</button><button class="btn ghost" onclick="setRoute('login')">I already have one</button></div>
+      </section>${modal()}</main>`;
+    }
+
+    function login() {
+      return `<main class="simple-auth-page">
+        <section class="card simple-auth-card">
+          <h1>Log in</h1>
+          <div class="field"><label>Phone number or email</label><input value="${esc(state.login.identifier || "")}" oninput="setValue('login.identifier', this.value)" placeholder="Phone number or email"></div>
+          <div class="field"><label>Password</label><input type="password" value="${esc(state.login.password || "")}" oninput="setValue('login.password', this.value)" placeholder="Password"></div>
+          <label class="remember-row"><input type="checkbox" ${state.login.remember !== false ? "checked" : ""} onchange="setValue('login.remember', this.checked)"> Remember this device</label>
+          ${state.authError ? `<div class="error">${state.authError}</div>` : ""}
+          <button class="btn" onclick="completeLogin()">Log in</button>
+          <button class="forgot-link" onclick="state.modal='forgot';render()">Forgot password?</button>
+          <button class="btn ghost" onclick="setRoute('welcome')">Back</button>
+        </section>
+        ${modal()}
+      </main>`;
+    }
+
+    function discover() {
+      const query = state.filter.query.trim();
+      const list = searchResults();
+      const mapQuery = query || "services";
+      return layout(`<section class="card marketplace-hero">
+        <h2>Hire trusted Malawian talent and local service providers</h2>
+        <p class="muted">Search by skill, business type, district, city, availability or nearby location. Zala keeps the marketplace clean: only real accounts created in the app appear here.</p>
+        <div class="work-steps">
+          <div class="work-step"><b>1. Search</b><span class="small muted">Find freelancers, businesses or nearby services across Malawi.</span></div>
+          <div class="work-step"><b>2. Compare</b><span class="small muted">Review price, availability, location, work samples and profile details.</span></div>
+          <div class="work-step"><b>3. Hire</b><span class="small muted">Message, call, book, create contracts and pay using local methods.</span></div>
+        </div>
+      </section>
+      <section class="card search-panel">
+        <div class="result-heading">
+          <div>
+            <h2>Find talent</h2>
+            <p class="muted">Type a service or skill, then choose where in Malawi to search.</p>
+          </div>
+          <span class="pill live">Real Zala profiles only</span>
+        </div>
+        <div class="search-bar">
+          <div class="field" style="margin-bottom:0">
+            <label>What are you looking for?</label>
+            <input class="search-input" value="${esc(state.filter.query)}" oninput="setValue('filter.query', this.value)" onkeydown="if(event.key==='Enter')runSearch()" placeholder="Search anything in Malawi...">
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <label>Near</label>
+            <select onchange="update('filter.area', this.value)">${locationOptions(state.filter.area)}</select>
+          </div>
+          <button class="btn" onclick="runSearch()">Search</button>
+        </div>
+        <div class="row" style="justify-content:flex-start">
+          <button class="btn secondary" onclick="useLiveLocation()">Use live nearby location</button>
+        </div>
+        ${state.savedSearches.length ? `<div class="saved-searches"><span class="small muted">Recent:</span>${state.savedSearches.map((item, index) => `<button onclick="applySavedSearch(${index})">${esc(item.query)} · ${esc(item.area)}</button>`).join("")}</div>` : ""}
+        <div class="quick-searches">
+          ${["photographer", "graphic designer", "web developer", "virtual assistant", "accountant", "salon", "barber", "restaurant", "lodge", "hotel", "delivery", "repairs"].map(term => `<button onclick="state.filter.query='${term}';runSearch()">${term}</button>`).join("")}
+        </div>
+        <div class="filters">
+          <select onchange="update('filter.sort', this.value)">${[
+            ["priceLow", "Price: low to high"],
+            ["priceHigh", "Price: high to low"],
+            ["nearest", "Nearest"],
+            ["online", "Online"],
+            ["available", "Available now"],
+            ["boosted", "Boosted"]
+          ].map(([value, label]) => `<option value="${value}" ${value === state.filter.sort ? "selected" : ""}>Sort: ${label}</option>`).join("")}</select>
+          <select onchange="update('filter.availability', this.value)"><option value="all">All Zala profiles</option><option value="online" ${state.filter.availability === "online" ? "selected" : ""}>Online only</option><option value="available" ${state.filter.availability === "available" ? "selected" : ""}>Available now</option></select>
+        </div>
+      </section>
+      <section class="card embedded-map">
+        <div class="embedded-map-head">
+          <div>
+            <h3>Nearby map</h3>
+            <div class="small muted">${esc(mapSearchTerm(mapQuery, state.filter.area))}</div>
+          </div>
+          <span class="pill price-tag">Profiles sorted by pricing</span>
+        </div>
+        <iframe class="map-frame" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${mapEmbedUrl(mapQuery, state.filter.area)}"></iframe>
+      </section>
+      <section class="card">
+        <div class="result-heading">
+          <div>
+            <h3>${query ? `Talent results for "${query}"` : "Registered talent and businesses"}</h3>
+            <div class="small muted">${list.length} app profile${list.length === 1 ? "" : "s"} found · ${state.filter.area} · sorted by ${state.filter.sort === "priceHigh" ? "highest price" : state.filter.sort === "priceLow" ? "lowest price" : state.filter.sort}</div>
+          </div>
+          <button class="btn secondary" onclick="state.signup.type='creative';state.signup.step='details';setRoute('signup')">Create provider profile</button>
+        </div>
+      </section>
+      <section class="grid">${list.map(personCard).join("") || `<div class="empty professional-empty"><b>No Zala profiles match yet.</b><span>This area fills when Malawian freelancers, businesses or service providers create accounts.</span><div class="empty-actions"><button class="btn" onclick="state.signup.type='creative';state.signup.step='details';setRoute('signup')">Create provider profile</button><button class="btn secondary" onclick="state.modal='project';render()">Post work instead</button></div></div>`}</section>`);
+    }
+
+    function personCard(p) {
+      const own = state.user && state.user.id === p.id;
+      return `<article class="card person">
+        <div class="person-head">${avatar(p)}<div class="map-profile-title"><h3>${p.name}</h3><div class="muted small">${p.role}</div><div class="small muted"><span class="verified-dot">●</span> Zala profile · ${p.area}</div></div></div>
+        <div class="row" style="justify-content:flex-start">
+          ${p.online ? `<span class="pill live">Online</span>` : `<span class="pill">Offline</span>`}
+          ${p.available ? `<span class="pill live">Available now</span>` : `<span class="pill">Busy</span>`}
+          ${p.verified ? `<span class="pill live">Verified</span>` : `<span class="pill">New profile</span>`}
+          <span class="pill price-tag">From ${money(priceValue(p))}</span>
+          ${p.boosted ? `<span class="pill boost">Boosted</span>` : ""}
+        </div>
+        <div class="trust-row">
+          <div class="trust-metric"><b>${p.jobSuccess ? p.jobSuccess + "%" : "New"}</b><span class="small muted">Job success</span></div>
+          <div class="trust-metric"><b>${p.completedJobs || 0}</b><span class="small muted">Completed</span></div>
+          <div class="trust-metric"><b>${p.responseTime || "New"}</b><span class="small muted">Response</span></div>
+          <div class="trust-metric"><b>${money(priceValue(p))}</b><span class="small muted">From</span></div>
+        </div>
+        <div class="skills"><span class="skill">${p.role}</span><span class="skill">${p.area}</span><span class="skill">${p.hours || "Hours not set"}</span></div>
+        <div class="profile-detail-list">
+          <div class="profile-detail"><span>Area</span><span>${p.area}, Malawi · ${p.distance} km away</span></div>
+          <div class="profile-detail"><span>Starting price</span><span>${money(priceValue(p))}</span></div>
+          <div class="profile-detail"><span>Hours</span><span>${p.hours}</span></div>
+          <div class="profile-detail"><span>Phone</span><span>${p.phone || "Phone not added"}</span></div>
+          <div class="profile-detail"><span>Info</span><span>${p.bio}</span></div>
+        </div>
+        <div class="review-empty"><b>Reviews</b><br>No verified reviews have been added on Zala yet.</div>
+        <div class="row">
+          <button class="btn" onclick="startChat(${p.id})">Message</button>
+          <button class="btn secondary" onclick="inviteTalent(${p.id})">Invite to job</button>
+          <button class="btn ghost" onclick="state.booking.person=${p.id};setRoute('booking')">${own ? "Your booking page" : "Book"}</button>
+          <button class="btn ghost" onclick="viewProfileMap(${p.id})">Map</button>
+        </div>
+      </article>`;
+    }
+
+    function projectCard(project) {
+      const alreadyProposed = state.user && state.proposals.some(item => item.projectId === project.id && String(item.userId) === String(state.user.id));
+      return `<article class="card market-card job-card">
+        <div class="result-heading">
+          <div>
+            <h3>${project.title}</h3>
+            <div class="small muted">${project.client} · ${project.area} · Posted ${project.posted}</div>
+          </div>
+          <span class="pill ${project.verified ? "live" : ""}">${project.verified ? "Payment verified" : "Payment not verified yet"}</span>
+        </div>
+        <p class="muted">${project.description}</p>
+        <div class="trust-row">
+          <div class="trust-metric"><b>${money(project.budget)}</b><span class="small muted">Budget</span></div>
+          <div class="trust-metric"><b>${project.type}</b><span class="small muted">Work type</span></div>
+          <div class="trust-metric"><b>${project.proposals}</b><span class="small muted">Proposals</span></div>
+          <div class="trust-metric"><b>${project.area}</b><span class="small muted">Location</span></div>
+        </div>
+        <div class="skills">${project.skills.map(skill => `<span class="skill">${skill}</span>`).join("")}</div>
+        <div class="row">
+          <button class="btn" onclick="submitProposal(${project.id})">${alreadyProposed ? "Proposal sent" : "Send proposal"}</button>
+          <button class="btn secondary" onclick="startContract(${project.id})">Create contract</button>
+          <button class="btn ghost" onclick="state.filter.query='${esc(project.skills[0]).toLowerCase()}';state.filter.area='${esc(project.area)}';setRoute('discover')">Find talent</button>
+        </div>
+      </article>`;
+    }
+
+    function projects() {
+      const categoryButtons = CATEGORIES.filter(category => category !== "Other").slice(0, 18).map(category =>
+        `<button onclick="state.filter.query='${esc(category).toLowerCase()}';setRoute('discover')">${category}</button>`
+      ).join("");
+      return layout(`<section class="card marketplace-hero">
+        <div class="result-heading">
+          <div>
+            <h2>Find work or post a project in Malawi</h2>
+            <p class="muted">Clients post real work. Freelancers and service providers send proposals, chat, agree milestones and move work into contracts.</p>
+          </div>
+          <button class="btn" onclick="state.modal='project';render()">Post a project</button>
+        </div>
+        <div class="work-steps">
+          <div class="work-step"><b>Post</b><span class="small muted">Describe the work, budget, skills and location.</span></div>
+          <div class="work-step"><b>Review proposals</b><span class="small muted">Compare providers by skills, rate, profile and availability.</span></div>
+          <div class="work-step"><b>Contract</b><span class="small muted">Start fixed price, milestone, hourly, remote or on-location work.</span></div>
+        </div>
+      </section>
+      <section class="card">
+        <h3>Browse Malawi categories</h3>
+        <p class="muted small">Search broad professional skills and everyday local services, then narrow by district, city, town, availability or price.</p>
+        <div class="quick-searches">${categoryButtons}</div>
+      </section>
+      <section class="grid">${state.projects.length ? state.projects.map(projectCard).join("") : `<div class="empty professional-empty"><b>No real projects posted yet.</b><span>Zala is ready, but the job feed starts empty until clients in Malawi post actual work.</span><div class="empty-actions"><button class="btn" onclick="state.modal='project';render()">Post a project</button><button class="btn secondary" onclick="setRoute('discover')">Find talent</button></div></div>`}</section>`);
+    }
+
+    function maps() {
+      const cats = ["Photography", "Restaurant", "Lodge", "Hotel", "Salon", "Barbershop", "Graphic Design", "Web Development", "App Development"];
+      return layout(`<section class="card">
+        <h2>Nearby discovery</h2>
+        <p class="muted">Choose a Malawi district, city, town, local area, or use your live nearby location.</p>
+        <div class="field"><label>Your area</label><select onchange="update('filter.area', this.value)">${locationOptions(state.filter.area)}</select></div>
+        <button class="btn secondary" onclick="useLiveLocation()">Use live nearby location</button>
+      </section>
+      <section class="grid">${cats.map(c => `<div class="card"><h3>${c}</h3><p class="muted small">Find ${c.toLowerCase()} listings near ${state.filter.area}.</p><button class="btn" onclick="state.filter.query='${c.toLowerCase()}';setRoute('discover')">Show in Zala</button></div>`).join("")}</section>`);
+    }
+
+    function booking() {
+      const person = state.people.find(p => p.id === state.booking.person) || sortedPeople()[0];
+      const duration = state.booking.session === "custom" ? Number(state.booking.custom || 0) : Number(state.booking.session);
+      const price = Math.max(0, duration) * 850;
+      const splitCount = Math.max(1, Number(state.booking.split || 1));
+      const share = Math.ceil(price / splitCount);
+      return layout(`<section class="card">
+        <h2>Book ${person ? person.name : "a service"}</h2>
+        <p class="muted">Pick a normal session or enter a custom length.</p>
+        <div class="grid two">
+          <div class="field"><label>Session length</label><select onchange="update('booking.session', this.value)">${["30", "60", "120", "custom"].map(v => `<option value="${v}" ${state.booking.session === v ? "selected" : ""}>${v === "custom" ? "Custom session" : v + " minutes"}</option>`).join("")}</select></div>
+          <div class="field ${state.booking.session === "custom" ? "" : "hidden"}"><label>Custom minutes</label><input type="number" min="15" value="${state.booking.custom}" oninput="setValue('booking.custom', this.value)" placeholder="e.g. 75"></div>
+          <div class="field"><label>Split payment between</label><input type="number" min="1" value="${state.booking.split}" oninput="setValue('booking.split', this.value)"></div>
+          <div class="field"><label>Payment method</label><select onchange="update('payment.method', this.value)">${["Airtel Money", "TNM Mpamba", "Bank Transfer", "PayPal"].map(m => `<option ${state.payment.method === m ? "selected" : ""}>${m}</option>`).join("")}</select></div>
+        </div>
+        <div class="card" style="box-shadow:none;background:#f8fbfa"><div class="row"><b>Total</b><span class="money">${money(price)}</span></div><div class="row"><span class="muted">Each person pays</span><span class="money">${money(share)}</span></div></div>
+        <div class="row" style="justify-content:flex-start;margin-top:14px">
+          ${ussdLink(state.payment.method) ? `<a class="btn" href="${ussdLink(state.payment.method)}">Open ${state.payment.method} USSD</a>` : `<button class="btn" onclick="state.modal='payment';render()">${state.payment.method === "Bank Transfer" ? "Add bank USSD code" : "Continue"}</button>`}
+          <button class="btn secondary" onclick="state.modal='payment';render()">Manage payment details</button>
+        </div>
+      </section>`);
+    }
+
+    function chat() {
+      const target = state.activeChat || sortedPeople()[0];
+      return layout(`<section class="card">
+        <div class="result-heading">
+          <div class="person-head">${target ? avatar(target) : ""}<div><h2>${target ? target.name : "Messages"}</h2><div class="muted small">${target ? target.role + " · " + target.area : "No conversation selected"}</div></div></div>
+          ${target ? `<div class="maps-actions" style="grid-template-columns:repeat(3, minmax(76px,1fr));width:min(320px,100%)"><button class="maps-action orange" onclick="startPhone(${target.id})"><span>Call</span><span>Phone</span></button><button class="maps-action" onclick="startVoice(${target.id})"><span>Voice</span><span>In-app</span></button><button class="maps-action" onclick="startVideo(${target.id})"><span>Video</span><span>In-app</span></button></div>` : ""}
+        </div>
+        <div class="chat-box" style="margin-top:14px">
+          ${state.messages.length ? state.messages.map(m => `<div class="message">${m.text}<div class="small" style="opacity:.78;margin-top:4px">${m.time}</div></div>`).join("") : `<div class="empty">No messages yet. Start a conversation from a profile or project.</div>`}
+        </div>
+        <div class="row" style="margin-top:12px">
+          <input id="chatInput" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()">
+          <button class="btn" onclick="sendMessage()">Send</button>
+        </div>
+      </section>`);
+    }
+
+    function dashboard() {
+      const earnings = state.user ? state.user.earnings || 0 : 0;
+      const myProposals = state.user ? state.proposals.filter(item => String(item.userId) === String(state.user.id)) : [];
+      const proposalProjects = myProposals.map(item => state.projects.find(project => project.id === item.projectId)).filter(Boolean);
+      return layout(`<section class="grid two">
+        <div class="card"><h2>Earnings</h2><p class="muted">New creative accounts show MWK 0 until paid work is completed.</p><div class="money" style="font-size:42px">${money(earnings)}</div></div>
+        <div class="card"><h2>Profile visibility</h2><p class="muted">Free profiles appear normally. Boosted profiles can be shown higher in nearby searches after payment.</p><div class="row"><span class="pill ${state.user && state.user.boosted ? "boost" : ""}">${state.user && state.user.boosted ? "Boosted" : "Free profile"}</span><button class="btn gold" onclick="boostCurrent()">Boost profile</button></div></div>
+      </section>
+      <section class="grid two">
+        <div class="card"><h2>Proposals</h2>${proposalProjects.length ? proposalProjects.map(project => `<div class="profile-detail"><span>${project.title}</span><span>${money(project.budget)}</span></div>`).join("") : `<p class="muted">No proposals yet. Open Projects to send your first one.</p>`}<button class="btn secondary" onclick="setRoute('projects')">Find projects</button></div>
+        <div class="card"><h2>Contracts</h2>${state.contracts.length ? state.contracts.map(contract => `<div class="profile-detail"><span>${contract.title}</span><span>${contract.status} · ${money(contract.value)}</span></div>`).join("") : `<p class="muted">Accepted work and milestone contracts will appear here.</p>`}<button class="btn secondary" onclick="setRoute('projects')">Review marketplace</button></div>
+      </section>
+      <section class="card"><h2>Availability</h2><div class="grid two"><div class="field"><label>Working hours</label><input value="${state.user ? state.user.hours : ""}" oninput="state.user.hours=this.value"></div><div class="field"><label>Status</label><select onchange="state.user.available=this.value==='available';render()"><option value="available" ${state.user && state.user.available ? "selected" : ""}>Available now</option><option value="busy" ${state.user && !state.user.available ? "selected" : ""}>Busy</option></select></div></div></section>`);
+    }
+
+    function account() {
+      return layout(`<section class="card">
+        <div class="person-head">${avatar(state.user, 72)}<div><h2>${state.user.name}</h2><div class="muted">${state.user.role} · ${state.user.area}</div></div></div>
+        <div class="row" style="justify-content:flex-start;margin-top:16px">
+          <label class="btn secondary">Add profile picture<input class="hidden" type="file" accept="image/*" onchange="handleAvatar(this.files[0], 'user')"></label>
+          <button class="btn" onclick="setRoute('edit')">Edit profile</button>
+          <button class="btn ghost" onclick="state.modal='payment';render()">Payment and payout</button>
+          <button class="btn danger" onclick="logout()">Log out</button>
+        </div>
+      </section>`);
+    }
+
+    function edit() {
+      return layout(`<section class="card">
+        <h2>Edit profile</h2>
+        <div class="grid two">
+          <div class="field"><label>Name</label><input value="${state.user.name}" oninput="state.user.name=this.value"></div>
+          <div class="field"><label>Phone</label><input value="${state.user.phone}" oninput="state.user.phone=this.value"></div>
+          <div class="field"><label>District, city, town or location</label><select onchange="state.user.area=this.value;render()">${locationOptions(state.user.area)}</select></div>
+          <div class="field"><label>Role or service</label><input value="${state.user.role}" oninput="state.user.role=this.value"></div>
+        </div>
+        <div class="field"><label>Bio</label><textarea oninput="state.user.bio=this.value">${state.user.bio || ""}</textarea></div>
+        ${state.authError ? `<div class="error">${state.authError}</div>` : ""}
+        <button class="btn" onclick="editProfile()">Save profile</button>
+      </section>`);
+    }
+
+    function modal() {
+      if (!state.modal) return "";
+      if (state.modal === "forgot") return `<div class="modal"><div class="card"><h2>Reset password</h2><p class="muted">Demo reset: enter your phone, then use code 4812.</p><div class="field"><label>Phone number</label><input id="resetPhone"></div><div class="field"><label>Code</label><input id="resetCode" placeholder="4812"></div><div class="field"><label>New password</label><input id="resetPass" type="password"></div><div class="row"><button class="btn" onclick="resetPassword()">Reset</button><button class="btn ghost" onclick="state.modal=null;render()">Close</button></div></div></div>`;
+      if (state.modal === "phone") return `<div class="modal"><div class="card"><h2>Phone call</h2><div class="call-panel"><b>${state.activeChat ? state.activeChat.name : "Contact"}</b><span class="muted">${state.activeChat && state.activeChat.phone ? state.activeChat.phone : "No phone number added"}</span></div><div class="row" style="margin-top:12px">${state.activeChat && state.activeChat.phone ? `<a class="btn gold" href="tel:${esc(state.activeChat.phone)}">Call now</a>` : ""}<button class="btn ghost" onclick="state.modal=null;render()">Close</button></div></div></div>`;
+      if (state.modal === "voice") return `<div class="modal"><div class="card"><h2>Voice call</h2><div class="call-panel"><b>${state.activeChat ? state.activeChat.name : "Contact"}</b><span class="muted">Ready to start an in-app voice call.</span></div><p class="muted small">Connect this to a voice-call provider when you move from prototype to production.</p><div class="row" style="margin-top:12px"><button class="btn gold">Start voice call</button><button class="btn ghost" onclick="state.modal=null;render()">Close</button></div></div></div>`;
+      if (state.modal === "video") return `<div class="modal"><div class="card"><h2>Video call</h2><div class="call-panel"><b>${state.activeChat ? state.activeChat.name : "Contact"}</b><span class="muted">Ready to request camera and microphone access.</span></div><p class="muted small">Connect this to a video-call provider when you move from prototype to production.</p><div class="row" style="margin-top:12px"><button class="btn gold">Start video call</button><button class="btn ghost" onclick="state.modal=null;render()">Close</button></div></div></div>`;
+      if (state.modal === "payment") return `<div class="modal"><div class="card"><h2>Payment and payout methods</h2><p class="muted">Airtel Money and TNM Mpamba open USSD prompts on the phone. For bank payments, add the USSD code from your own bank.</p>
+        <div class="field"><label>Method</label><select onchange="update('payment.method', this.value)">${["Airtel Money", "TNM Mpamba", "Bank Transfer", "PayPal"].map(m => `<option ${state.payment.method === m ? "selected" : ""}>${m}</option>`).join("")}</select></div>
+        <div class="field"><label>Mobile money phone</label><input value="${state.payment.phone}" oninput="setValue('payment.phone', this.value)" placeholder="088... or 099..."></div>
+        <div class="field"><label>Bank USSD code</label><input value="${state.payment.bankUssd}" oninput="setValue('payment.bankUssd', this.value)" placeholder="e.g. *123# from your bank"></div>
+        <div class="field"><label>Bank or PayPal details</label><input value="${state.payment.account}" oninput="setValue('payment.account', this.value)" placeholder="Account name, bank, email"></div>
+        <div class="row">${ussdLink(state.payment.method) ? `<a class="btn" href="${ussdLink(state.payment.method)}">Open ${state.payment.method} USSD</a>` : `<button class="btn" onclick="state.notice='Payment details saved for later API connection.';state.modal=null;render()">Save details</button>`}<button class="btn ghost" onclick="state.modal=null;render()">Close</button></div>
+      </div></div>`;
+      if (state.modal === "project") return `<div class="modal"><div class="card"><h2>Post a project</h2><p class="muted">Create a Zala listing for Malawi and receive proposals from real providers.</p>
+        <div class="field"><label>Project title</label><input value="${esc(state.projectDraft.title)}" oninput="setValue('projectDraft.title', this.value)" placeholder="e.g. Need a photographer in Lilongwe"></div>
+        <div class="field"><label>Description</label><textarea oninput="setValue('projectDraft.description', this.value)" placeholder="Describe the work, timing, deliverables and location">${esc(state.projectDraft.description)}</textarea></div>
+        <div class="grid two">
+          <div class="field"><label>Budget in MWK</label><input type="number" min="1" value="${esc(state.projectDraft.budget)}" oninput="setValue('projectDraft.budget', this.value)" placeholder="e.g. 150000"></div>
+          <div class="field"><label>Work type</label><select onchange="update('projectDraft.type', this.value)">${["Fixed price", "Hourly", "Milestone", "On location", "Remote"].map(type => `<option ${state.projectDraft.type === type ? "selected" : ""}>${type}</option>`).join("")}</select></div>
+          <div class="field"><label>Location</label><select onchange="update('projectDraft.area', this.value)">${locationOptions(state.projectDraft.area)}</select></div>
+          <div class="field"><label>Skills or services</label><input value="${esc(state.projectDraft.skills)}" oninput="setValue('projectDraft.skills', this.value)" placeholder="Photography, Video, Social Media"></div>
+        </div>
+        <div class="row"><button class="btn" onclick="postProject()">Post project</button><button class="btn ghost" onclick="state.modal=null;render()">Close</button></div>
+      </div></div>`;
+      return "";
+    }
+
+    function resetPassword() {
+      const phone = document.getElementById("resetPhone").value.trim();
+      const code = document.getElementById("resetCode").value.trim();
+      const pass = document.getElementById("resetPass").value;
+      const found = state.people.find(p => p.phone === phone);
+      if (!found || code !== "4812" || !pass) {
+        state.notice = "Password reset failed. Check phone, code and new password.";
+        state.modal = null;
+        return render();
+      }
+      found.password = pass;
+      writeStored("zalaPeopleReal", state.people);
+      state.notice = "Password updated. You can log in with the new password.";
+      state.modal = null;
+      render();
+    }
+
+    function render() {
+      const routes = { welcome, signup, login, discover, projects, maps, booking, chat, dashboard, account, edit };
+      app.innerHTML = (routes[state.route] || welcome)();
+    }
+
+    restoreSession();
+    render();
+  </script>
+</body>
+</html>
